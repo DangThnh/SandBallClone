@@ -2,21 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandball</title>
-    <style>
-        body { margin: 0; padding: 0; background-color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; }
-        #game-container { box-shadow: 0 0 20px rgba(0,0,0,0.5); }
-    </style>
-    <!-- Tải Phaser 3 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sand Balls Clone - MVP</title>
+    
+    <!-- Tải Phaser 3 phiên bản mới nhất từ CDN -->
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    
+    <!-- Load các file Scene (Lưu ý đường dẫn phải chuẩn) -->
+    <script src="src/PlayScene.js"></script>
+    
+    <!-- Load file config chạy game cuối cùng -->
+    <script src="src/main.js"></script>
+
+    <style>
+        /* CSS Reset cơ bản để game nằm giữa màn hình, không bị viền trắng và không cuộn trang */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #000; 
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        canvas { 
+            display: block; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.8); /* Tạo đổ bóng nhẹ cho viền game nổi lên */
+        }
+    </style>
 </head>
 <body>
-    <div id="game-container"></div>
-    
-    <!-- Tải Scripts của cậu -->
-   <!-- <script src="src/BootScene.js"></script> -->
-    <script src="src/PlayScene.js"></script>
-    <script src="src/main.js"></script>
+    <!-- Phaser sẽ tự động tạo thẻ <canvas> và bơm vào đây -->
 </body>
 </html>

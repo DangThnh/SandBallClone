@@ -27,15 +27,18 @@ class PlayScene extends Phaser.Scene {
         caveGraphics.generateTexture('cave_bg', 540, 960);
     }
 
-    create() {
-        let width = this.cameras.main.width;
-        let height = this.cameras.main.height;
+   create() {
+        // =======================================================
+        // LẤY KÍCH THƯỚC GỐC CỦA GAME THAY VÌ KÍCH THƯỚC SCALE
+        // =======================================================
+        let gameWidth = this.sys.game.config.width;   // Lấy cứng 540
+        let gameHeight = this.sys.game.config.height; // Lấy cứng 960
 
         // 1. Dựng nền hang động (Nằm dưới cùng)
         this.add.image(0, 0, 'cave_bg').setOrigin(0);
 
-        // 2. Khởi tạo Kính lọc đục lỗ (RenderTexture) bao phủ toàn màn hình
-        this.rt = this.make.renderTexture({ width: width, height: height }, false);
+        // 2. Khởi tạo Kính lọc đục lỗ (RenderTexture) ÉP CỨNG ĐÚNG KÍCH THƯỚC GỐC
+        this.rt = this.make.renderTexture({ width: gameWidth, height: gameHeight });
 
         // 3. Dựng Cát (Nằm trên hang động)
         this.sandLayer = this.add.image(0, 0, 'sand_bg').setOrigin(0);
@@ -54,7 +57,7 @@ class PlayScene extends Phaser.Scene {
         this.input.on('pointerdown', this.handlePointerMove, this);
 
         // UI chữ hướng dẫn
-        this.add.text(width / 2, 50, "Vuốt màn hình để đào cát!", { font: 'bold 24px Arial', fill: '#ffffff' }).setOrigin(0.5);
+        this.add.text(gameWidth / 2, 50, "Vuốt màn hình để đào cát!", { font: 'bold 24px Arial', fill: '#ffffff' }).setOrigin(0.5);
     }
 
     handlePointerMove(pointer) {
